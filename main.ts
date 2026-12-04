@@ -33,7 +33,19 @@ function checkGate(text: string): number {
   return count;
 }
 
+// A one-line money plan must name real numbers: at least one digit and
+// one dollar figure, or it is a slogan, not a plan.
+function checkPlanShape(text: string): void {
+  if (!/\d/.test(text)) {
+    throw new Error("entry names no numbers, so it is not a checkable plan");
+  }
+  if (!text.includes("$")) {
+    throw new Error("entry names no dollar figure, so the $25 split is missing");
+  }
+}
+
 const chars = checkGate(ENTRY);
+checkPlanShape(ENTRY);
 
 const outDir =
   process.env.MAKEFUN_OUTPUT_DIR ?? process.env.OUTPUT_DIR ?? "/output";
